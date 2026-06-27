@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ご料金・初めての方 | 山田鍼灸院</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.intro-card {
+  background: var(--color-primary-bg);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 24px;
+}
+.intro-card h3 { font-family: var(--font-jp-serif); font-size: 18px; margin: 0 0 8px; color: var(--color-primary-dark);}
+.intro-card p { font-size: 13px; line-height: 1.9; margin: 0; }
+.intro-card .img-ph { width: 100%; aspect-ratio: 1.2; }
+
+.section-h {
+  font-family: var(--font-jp-serif);
+  font-size: 20px;
+  color: var(--color-primary-dark);
+  display: flex; align-items: center; gap: 8px;
+  margin: 32px 0 18px;
+}
+
+.price-table {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  overflow: hidden;
+}
+.price-row {
+  display: grid;
+  grid-template-columns: 64px 1fr 140px;
+  gap: 16px;
+  padding: 18px 20px;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background 0.2s ease;
+}
+.price-row:last-child { border-bottom: none; }
+.price-row:hover { background: var(--color-bg-cream); }
+.price-row .pic {
+  width: 56px; height: 56px;
+  background: var(--color-primary-bg);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-primary-dark);
+}
+.price-row h5 {
+  font-family: var(--font-jp-serif);
+  font-size: 15px;
+  margin: 0 0 4px;
+  color: var(--color-primary-dark);
+}
+.price-row p { font-size: 12px; color: var(--color-text-sub); margin: 0; line-height: 1.6; }
+.price-amt {
+  font-family: var(--font-jp-serif);
+  font-size: 22px;
+  color: var(--color-primary-dark);
+  text-align: right;
+  font-weight: 600;
+}
+.price-amt small { font-size: 12px; font-weight: 400; color: var(--color-text-sub); }
+
+.note { font-size: 11px; color: var(--color-text-light); margin-top: 10px; line-height: 1.7;}
+
+.insurance-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  padding: 22px;
+  margin-top: 16px;
+}
+.insurance-card p { font-size: 13px; line-height: 1.9; margin: 0 0 8px; }
+.insurance-note {
+  background: var(--color-bg-cream);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--color-text-sub);
+  margin-top: 12px;
+}
+
+.steps-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin-top: 16px;
+}
+.step-card {
+  background: #fff;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 24px 16px 18px;
+  text-align: center;
+  position: relative;
+  transition: transform 0.2s ease;
+}
+.step-card:hover { transform: translateY(-3px); }
+.step-card .badge {
+  display: inline-block;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 6px;
+  letter-spacing: 0.05em;
+}
+.step-card .ic {
+  width: 56px; height: 56px;
+  margin: 8px auto 10px;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-primary);
+}
+.step-card h5 {
+  font-family: var(--font-jp-serif);
+  font-size: 14px; margin: 0 0 4px; color: var(--color-primary-dark);
+}
+.step-card p { font-size: 11px; color: var(--color-text-sub); margin: 0; line-height: 1.7; }
+
+.belongings {
+  background: var(--color-bg-cream);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.belongings h5 {
+  font-family: var(--font-jp-serif);
+  font-size: 15px; color: var(--color-primary-dark);
+  margin: 0 0 8px;
+}
+.belongings p, .belongings ul { font-size: 12px; color: var(--color-text-sub); margin: 0; line-height: 1.9; padding-left: 1.2em;}
+
+.faq-mini-list { display: grid; gap: 10px; margin-top: 12px;}
+.faq-mini-list > div {
+  background: #fff;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  display: flex; gap: 10px; align-items: center; justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.faq-mini-list > div:hover { border-color: var(--color-primary); }
+.faq-mini-list .l { display: flex; gap: 10px; align-items: center; }
+.faq-mini-list .q { color: var(--color-primary); font-family: var(--font-mono); font-weight: 700; }
+.faq-mini-list .chev { color: var(--color-text-light); }
+
+.faq-more-btn { text-align: center; margin-top: 16px; }
+.faq-more-btn a {
+  display: inline-block; padding: 12px 32px;
+  background: #fff; color: var(--color-primary-dark);
+  border: 1px solid var(--color-border); border-radius: var(--radius-pill);
+  font-size: 13px; transition: all 0.2s ease;
+}
+.faq-more-btn a:hover { background: var(--color-primary-bg); border-color: var(--color-primary); }
+
+@media (max-width: 960px) {
+  .intro-card { grid-template-columns: 1fr; }
+  .intro-card .img-ph { max-width: 180px; margin: 0 auto; }
+  .price-row { grid-template-columns: 48px 1fr; gap: 12px; padding: 16px; }
+  .price-amt { grid-column: 1/-1; text-align: left; padding-left: 60px; font-size: 18px; }
+  .steps-grid { grid-template-columns: 1fr 1fr; }
+  .belongings { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<div class="container">
+  <nav class="breadcrumb"><ol><li><a href="index.html">ホーム</a></li><li>ご料金・初めての方</li></ol></nav>
+  <div class="page-hero"><div class="page-hero-icon reveal"><div class="icon-circle"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><div class="ja">ご料金・<br>初めての方</div></div><div class="page-hero-title reveal"><h1>ご料金・初めての方</h1><p class="lead">公開情報で確認できる範囲をもとに、初回前に見ておきたいポイントをまとめています。</p></div></div>
+</div>
+<main class="container">
+  <div class="layout-2col">
+    <aside class="sidebar">
+      <div class="sidebar-nav"><ul><li><a href="price.html" class="active">料金一覧</a></li><li><a href="price.html" class="">初めての方へ</a></li><li><a href="access.html" class="">院情報・アクセス</a></li></ul></div>
+      <div class="sidebar-cta"><h4>来院前の確認</h4><p>関連表記や掲載住所が複数確認されたため、最新の案内は来院前に確認するのがおすすめです。</p><a href="access.html" class="btn btn-accent btn-sm">院情報を見る</a><a href="#" class="btn btn-outline btn-sm">電話番号確認中</a></div>
+    </aside>
+    <div class="main-content"><div class="intro-card reveal"><div><h3>料金は来院前の確認がおすすめです</h3><p>山田鍼灸院の公開情報では、細かな金額が明確でない項目もあります。初回前に、最新の料金案内や対応範囲を確認しておくと安心です。</p></div><img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?w=500&q=80" alt="料金案内" style="width:100%;aspect-ratio:1.2;object-fit:cover;border-radius:12px;"></div><h2 class="section-h reveal"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg> 料金確認の目安</h2><div class="price-table"><div class="price-row reveal"><div class="pic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><div><h5>初回相談</h5><p>初めての方は、現在の悩みや通院ペースの考え方を整理する時間を大切にすると安心です。</p></div><div class="price-amt">要確認</div></div><div class="price-row reveal"><div class="pic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><div><h5>継続施術</h5><p>施術内容や回数は不調の種類によって変わるため、院での案内確認がおすすめです。</p></div><div class="price-amt">要確認</div></div><div class="price-row reveal"><div class="pic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><div><h5>鍼灸・追加施術</h5><p>鍼灸や専門的な施術がある院では、別枠の案内になっていることがあります。</p></div><div class="price-amt">要確認</div></div><div class="price-row reveal"><div class="pic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><div><h5>保険・事故対応</h5><p>外傷や交通事故対応の有無は、症状や院の方針によって案内が異なります。</p></div><div class="price-amt">院へ確認</div></div></div><p class="note">※本ページは公開情報に基づく参考整理です。最新の料金や保険適用の可否は、院へ直接ご確認ください。</p><div class="insurance-card reveal"><p><strong>山田鍼灸院の確認ポイント</strong></p><p>営業時間・定休日・対応メニューなど、来院前に確認したい情報は院情報ページにもまとめています。</p><div class="insurance-note">鍼灸を中心に、西洋医学と東洋医学の視点をあわせて体調を整えたい方に向いた院です。</div></div><h2 class="section-h reveal"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg> 初めての方の流れ</h2><div class="steps-grid"><div class="step-card reveal"><div class="badge">STEP</div><div class="ic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><h5>来院前に最新情報を確認</h5><p>鍼灸を中心に、西洋医学と東洋医学の視点をあわせて体調を整えたい方に向いた院です。</p></div><div class="step-card reveal"><div class="badge">STEP</div><div class="ic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><h5>悩みや通院希望を相談</h5><p>鍼灸を中心に、西洋医学と東洋医学の視点をあわせて体調を整えたい方に向いた院です。</p></div><div class="step-card reveal"><div class="badge">STEP</div><div class="ic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><h5>当日の状態に合わせて施術内容を確認</h5><p>鍼灸を中心に、西洋医学と東洋医学の視点をあわせて体調を整えたい方に向いた院です。</p></div><div class="step-card reveal"><div class="badge">STEP</div><div class="ic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><h5>継続の必要性を無理なく判断</h5><p>鍼灸を中心に、西洋医学と東洋医学の視点をあわせて体調を整えたい方に向いた院です。</p></div></div><div class="belongings reveal"><div><h5>来院前に見ておきたいこと</h5><ul><li>住所と最寄り駅の確認</li><li>営業時間・休診日の確認</li><li>受けたい施術が対応範囲に含まれるか</li></ul></div><div><h5>相談時に伝えたいこと</h5><ul><li>いつからどんな不調があるか</li><li>通院しやすい曜日や時間帯</li><li>鍼灸や矯正など希望する施術の有無</li></ul></div></div><h2 class="section-h reveal"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg> よくある確認事項</h2><div class="faq-mini-list"><div><div class="l"><span class="q">Q</span><span>どんな相談に向いていますか?</span></div><span class="chev">›</span></div><div><div class="l"><span class="q">Q</span><span>住所はどちらですか?</span></div><span class="chev">›</span></div><div><div class="l"><span class="q">Q</span><span>最寄り駅はありますか?</span></div><span class="chev">›</span></div></div></div>
+  </div>
+</main>
+<div id="site-footer"></div><script src="assets/site.js"></script><script>IchiharaSite.init('price');</script>
+</body>
+</html>

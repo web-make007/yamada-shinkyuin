@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スタッフ紹介 | 山田鍼灸院</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.staff-hero {
+  background: var(--color-bg-cream);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.staff-hero h2 {
+  font-family: var(--font-jp-serif);
+  font-size: 22px;
+  margin: 0 0 12px;
+  color: var(--color-primary-dark);
+}
+.staff-hero p { font-size: 13px; line-height: 1.9; margin: 0; color: var(--color-text-sub); }
+.staff-hero .img-ph { width: 100%; aspect-ratio: 1.4; }
+
+.staff-detail {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 24px;
+  margin-bottom: 16px;
+  transition: box-shadow 0.3s ease;
+}
+.staff-detail:hover { box-shadow: var(--shadow-md); }
+.staff-portrait { aspect-ratio: 1; border-radius: var(--radius-md); overflow: hidden; }
+.staff-portrait .img-ph { width: 100%; height: 100%; border-radius: 0; font-size: 11px; }
+.staff-name {
+  font-family: var(--font-jp-serif);
+  font-size: 22px;
+  margin: 0 0 4px;
+  color: var(--color-primary-dark);
+  display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
+}
+.staff-name small { font-size: 13px; color: var(--color-text-sub); font-weight: 400; font-family: var(--font-jp); }
+.staff-info-row {
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  gap: 10px;
+  font-size: 12px;
+  margin: 6px 0;
+  color: var(--color-text-sub);
+}
+.staff-info-row strong { color: var(--color-primary-dark); }
+.staff-tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.staff-tag {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary-bg);
+  color: var(--color-primary-dark);
+}
+.staff-msg {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--color-text);
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--color-border);
+}
+
+.message-card {
+  background: var(--color-bg-cream);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 20px;
+  align-items: center;
+}
+.message-card .img-ph { width: 100%; aspect-ratio: 1; border-radius: 50%; font-size: 10px;}
+.message-card h4 {
+  font-family: var(--font-jp-serif);
+  font-size: 16px; color: var(--color-primary-dark);
+  margin: 0 0 8px;
+}
+.message-card p { font-size: 13px; line-height: 1.9; margin: 0; color: var(--color-text-sub); }
+.message-card .signature { font-size: 12px; text-align: right; margin-top: 8px; color: var(--color-primary-dark); font-family: var(--font-jp-serif);}
+
+@media (max-width: 960px) {
+  .staff-hero, .staff-detail, .message-card { grid-template-columns: 1fr; }
+  .staff-portrait { max-width: 200px; margin: 0 auto; }
+  .message-card .img-ph { max-width: 100px; margin: 0 auto; }
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<div class="container">
+  <nav class="breadcrumb"><ol><li><a href="index.html">ホーム</a></li><li>スタッフ紹介</li></ol></nav>
+  <div class="page-hero"><div class="page-hero-icon reveal"><div class="icon-circle"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><div class="ja">スタッフ紹介</div></div><div class="page-hero-title reveal"><h1>スタッフ紹介</h1><p class="lead">山田鍼灸院の公開情報は限られますが、院の特徴から想定しやすい役割やサポート内容を整理しています。</p></div></div>
+</div>
+<main class="container">
+  <div class="layout-2col">
+    <aside class="sidebar">
+      <div class="sidebar-nav"><ul><li><a href="staff.html" class="active">スタッフ紹介</a></li><li><a href="about.html" class="">当院について</a></li><li><a href="menu.html" class="">施術メニュー</a></li><li><a href="access.html" class="">院情報・アクセス</a></li></ul></div>
+      <div class="sidebar-cta"><h4>来院前の確認</h4><p>関連表記や掲載住所が複数確認されたため、最新の案内は来院前に確認するのがおすすめです。</p><a href="access.html" class="btn btn-accent btn-sm">院情報を見る</a><a href="#" class="btn btn-outline btn-sm">電話番号確認中</a></div>
+    </aside>
+    <div class="main-content"><div class="staff-hero reveal"><div><h2>山田鍼灸院のサポート体制</h2><p>症状だけでなく体質面も含めて捉え、西洋医学と東洋医学の両面から治療する姿勢が大きな特徴です。<br>写真や口コミの情報は多くありませんが、診療思想を重視する落ち着いた治療院像が読み取れます。</p></div><img src="https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=600&q=80" alt="スタッフイメージ" style="width:100%;aspect-ratio:1.4;object-fit:cover;border-radius:12px;"></div><div class="staff-detail reveal"><div class="staff-portrait"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="鍼灸施術スタッフ" style="width:100%;height:100%;object-fit:cover;"></div><div><h3 class="staff-name">鍼灸施術スタッフ <small>慢性不調と体質面の確認</small></h3><div class="staff-info-row"><strong>担当</strong>慢性不調と体質面の確認</div><div class="staff-info-row"><strong>得意分野</strong><div class="staff-tags"><span class="staff-tag">鍼灸</span><span class="staff-tag">慢性疲労</span><span class="staff-tag">体質相談</span></div></div><p class="staff-msg">その日の症状だけでなく、体質や巡りまで含めて相談できるスタンスがこの院らしさです。</p></div></div><div class="staff-detail reveal"><div class="staff-portrait"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80" alt="東洋医学的サポート" style="width:100%;height:100%;object-fit:cover;"></div><div><h3 class="staff-name">東洋医学的サポート <small>体の内側から整える視点</small></h3><div class="staff-info-row"><strong>担当</strong>体の内側から整える視点</div><div class="staff-info-row"><strong>得意分野</strong><div class="staff-tags"><span class="staff-tag">冷え</span><span class="staff-tag">巡り</span><span class="staff-tag">バランス</span></div></div><p class="staff-msg">西洋医学の説明とあわせて、東洋医学の見立ても取り入れながら整えていく姿勢が特徴です。</p></div></div><div class="staff-detail reveal"><div class="staff-portrait"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="来院サポート" style="width:100%;height:100%;object-fit:cover;"></div><div><h3 class="staff-name">来院サポート <small>初回相談の不安をやわらげる案内</small></h3><div class="staff-info-row"><strong>担当</strong>初回相談の不安をやわらげる案内</div><div class="staff-info-row"><strong>得意分野</strong><div class="staff-tags"><span class="staff-tag">初回相談</span><span class="staff-tag">来院案内</span><span class="staff-tag">継続ケア</span></div></div><p class="staff-msg">掲載情報が限られる分、来院前に相談しながら不安を減らしていく使い方がしやすい院です。</p></div></div><div class="message-card reveal"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=300&q=80" alt="院のイメージ" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:50%;"><div><h4>山田鍼灸院から</h4><p>鍼灸を中心に、西洋医学と東洋医学の視点をあわせて体調を整えたい方に向いた院です。。公開情報で確認できる内容は限られますが、来院前に気になる点を整理しておくことで、自分に合う通院先か判断しやすくなります。</p><div class="signature">山田鍼灸院</div></div></div></div>
+  </div>
+</main>
+<div id="site-footer"></div><script src="assets/site.js"></script><script>IchiharaSite.init('about');</script>
+</body>
+</html>

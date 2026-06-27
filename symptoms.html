@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>症状・お悩み | 山田鍼灸院</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.section-h {
+  font-family: var(--font-jp-serif);
+  font-size: 22px;
+  color: var(--color-primary-dark);
+  display: flex; align-items: center; gap: 10px;
+  margin: 40px 0 20px;
+  font-weight: 600;
+}
+.section-h .en {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-primary);
+  letter-spacing: 0.15em;
+  margin-left: 8px;
+  font-weight: 500;
+}
+
+/* チェックリスト */
+.checklist-card {
+  background: var(--color-primary-bg);
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+  margin-bottom: 8px;
+}
+.checklist-card h3 {
+  font-family: var(--font-jp-serif);
+  font-size: 19px;
+  color: var(--color-primary-dark);
+  margin: 0 0 6px;
+}
+.checklist-card .desc {
+  font-size: 13px;
+  color: var(--color-text-sub);
+  margin: 0 0 16px;
+}
+.checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 28px;
+}
+.checklist-grid label {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 13.5px;
+  padding: 6px 0;
+  cursor: pointer;
+  user-select: none;
+}
+.checklist-grid input { display: none; }
+.checklist-grid .box {
+  width: 20px; height: 20px;
+  border: 1.5px solid var(--color-primary-light);
+  border-radius: 4px;
+  background: #fff;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.18s ease;
+}
+.checklist-grid .box svg { opacity: 0; transition: opacity 0.15s;}
+.checklist-grid input:checked + .box { background: var(--color-primary); border-color: var(--color-primary);}
+.checklist-grid input:checked + .box svg { opacity: 1; }
+.checklist-grid input:checked ~ .lbl { color: var(--color-primary-dark); font-weight: 500;}
+
+/* カテゴリタブ */
+.cat-tabs {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+.cat-tab {
+  background: #fff;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-pill);
+  padding: 8px 18px;
+  font-size: 13px;
+  color: var(--color-text-sub);
+  cursor: pointer;
+  transition: all 0.18s ease;
+  font-family: var(--font-jp);
+}
+.cat-tab:hover { border-color: var(--color-primary); color: var(--color-primary-dark);}
+.cat-tab.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+/* 症状カード */
+.symptoms-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 18px;
+}
+.symptom-block {
+  background: #fff;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.25s ease;
+}
+.symptom-block:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-primary-light);
+}
+.symptom-block .head {
+  position: relative;
+  height: 130px;
+  background: var(--color-bg-cream);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.symptom-block .head img { width: 100%; height: 100%; object-fit: cover; display: block;}
+.symptom-block .tag {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: rgba(255,255,255,0.95);
+  color: var(--color-primary-dark);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-jp);
+}
+.symptom-block .body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.symptom-block h4 {
+  font-family: var(--font-jp-serif);
+  font-size: 16px;
+  color: var(--color-primary-dark);
+  margin: 0 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.symptom-block h4 .ic { color: var(--color-primary); display: flex;}
+.symptom-block .lead {
+  font-size: 12.5px;
+  color: var(--color-text-sub);
+  line-height: 1.85;
+  margin: 0 0 12px;
+  flex: 1;
+}
+.symptom-block .signs {
+  font-size: 11.5px;
+  color: var(--color-text);
+  background: var(--color-bg-cream);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+.symptom-block .signs strong { color: var(--color-primary-dark); display: block; margin-bottom: 2px; font-size: 11px; font-family: var(--font-jp-serif);}
+.symptom-block .more {
+  font-size: 12px;
+  color: var(--color-primary);
+  font-family: var(--font-jp-serif);
+  align-self: flex-start;
+}
+
+/* 治療アプローチ */
+.approach-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 16px;
+}
+.approach-card {
+  background: #fff;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-md);
+  padding: 20px 16px;
+  text-align: center;
+}
+.approach-card .ic {
+  width: 52px; height: 52px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--color-primary-bg);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--color-primary);
+}
+.approach-card h5 {
+  font-family: var(--font-jp-serif);
+  font-size: 14px;
+  margin: 0 0 6px;
+  color: var(--color-primary-dark);
+}
+.approach-card p { font-size: 11.5px; color: var(--color-text-sub); margin: 0; line-height: 1.8;}
+
+/* CTA */
+.consult-cta {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  border-radius: var(--radius-md);
+  padding: 32px 36px;
+  color: #fff;
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+.consult-cta h3 {
+  font-family: var(--font-jp-serif);
+  font-size: 20px;
+  margin: 0 0 6px;
+  color: #fff;
+}
+.consult-cta p { font-size: 13px; margin: 0; opacity: 0.92; line-height: 1.85;}
+.consult-cta .btns { display: flex; gap: 10px; flex-wrap: wrap;}
+.consult-cta .btn {
+  white-space: nowrap;
+}
+
+/* FAQ-mini reuse */
+.faq-mini-list { display: grid; gap: 10px; margin-top: 12px;}
+.faq-mini-list > div {
+  background: #fff;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  display: flex; gap: 10px; align-items: center; justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+.faq-mini-list > div:hover { border-color: var(--color-primary); }
+.faq-mini-list .l { display: flex; gap: 10px; align-items: center; }
+.faq-mini-list .q { color: var(--color-primary); font-family: var(--font-mono); font-weight: 700; }
+.faq-mini-list .chev { color: var(--color-text-light); }
+
+@media (max-width: 960px) {
+  .checklist-grid { grid-template-columns: 1fr;}
+  .symptoms-list { grid-template-columns: 1fr;}
+  .approach-grid { grid-template-columns: 1fr 1fr;}
+  .consult-cta { grid-template-columns: 1fr; padding: 24px;}
+  .checklist-card { padding: 22px;}
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<div class="container">
+  <nav class="breadcrumb"><ol><li><a href="index.html">ホーム</a></li><li>症状・お悩み</li></ol></nav>
+  <div class="page-hero"><div class="page-hero-icon reveal"><div class="icon-circle"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><div class="ja">症状・<br>お悩み</div></div><div class="page-hero-title reveal"><h1>症状・お悩み</h1><p class="lead">山田鍼灸院に向いているご相談内容を、公開情報と特徴からまとめています。</p></div></div>
+</div>
+<main class="container">
+  <div class="layout-2col">
+    <aside class="sidebar">
+      <div class="sidebar-nav"><ul><li><a href="symptoms.html" class="active">症状・お悩み</a></li><li><a href="menu.html" class="">施術メニュー</a></li><li><a href="about.html" class="">当院の特徴</a></li><li><a href="access.html" class="">アクセス</a></li></ul></div>
+      <div class="sidebar-cta"><h4>来院前の確認</h4><p>関連表記や掲載住所が複数確認されたため、最新の案内は来院前に確認するのがおすすめです。</p><a href="access.html" class="btn btn-accent btn-sm">院情報を見る</a><a href="#" class="btn btn-outline btn-sm">電話番号確認中</a></div>
+    </aside>
+    <div class="main-content"><div class="checklist-card reveal"><h3>このようなお悩みはありませんか?</h3><p class="desc">当てはまる内容があれば、山田鍼灸院の特徴と相性がよい可能性があります。</p><div class="checklist-grid"><label><input type="checkbox" checked><span class="box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span><span class="lbl">鍼灸で体調を整えたい</span></label><label><input type="checkbox" ><span class="box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span><span class="lbl">慢性的な不調を根本から見直したい</span></label><label><input type="checkbox" ><span class="box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span><span class="lbl">体質面も含めて相談したい</span></label><label><input type="checkbox" ><span class="box"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M5 13l4 4L19 7"/></svg></span><span class="lbl">東洋医学的な視点も取り入れたい</span></label></div><div class="cat-tabs"><span class="cat-tab active">よくある相談</span><span class="cat-tab">通いやすさ重視</span><span class="cat-tab">慢性不調</span></div></div><div class="symptoms-list"><div class="symptom-block reveal"><div class="head"><img src="https://images.unsplash.com/photo-1542736667-069246bdbc74?w=600&q=80" alt="慢性的な疲れ"><span class="tag">山田鍼灸院</span></div><div class="body"><h4><span class="ic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></span>慢性的な疲れ</h4><p class="lead">休んでも抜けにくいだるさや疲労感の相談に。</p><div class="signs"><strong>こんなときに</strong>鍼灸で体調を整えたい</div><a href="access.html" class="more">院情報を確認する ›</a></div></div><div class="symptom-block reveal"><div class="head"><img src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=80" alt="冷え・巡りの悩み"><span class="tag">山田鍼灸院</span></div><div class="body"><h4><span class="ic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></span>冷え・巡りの悩み</h4><p class="lead">東洋医学的な視点で体のバランスを整えたい方へ。</p><div class="signs"><strong>こんなときに</strong>慢性的な不調を根本から見直したい</div><a href="access.html" class="more">院情報を確認する ›</a></div></div><div class="symptom-block reveal"><div class="head"><img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=600&q=80" alt="首肩や腰のこわばり"><span class="tag">山田鍼灸院</span></div><div class="body"><h4><span class="ic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></span>首肩や腰のこわばり</h4><p class="lead">鍼灸を軸に、慢性的な緊張をやわらげたいときに向いています。</p><div class="signs"><strong>こんなときに</strong>体質面も含めて相談したい</div><a href="access.html" class="more">院情報を確認する ›</a></div></div><div class="symptom-block reveal"><div class="head"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=600&q=80" alt="体質面の相談"><span class="tag">山田鍼灸院</span></div><div class="body"><h4><span class="ic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></span>体質面の相談</h4><p class="lead">表面的な症状だけでなく、繰り返しやすさも含めて見直したい方へ。</p><div class="signs"><strong>こんなときに</strong>東洋医学的な視点も取り入れたい</div><a href="access.html" class="more">院情報を確認する ›</a></div></div></div><h2 class="section-h reveal">施術の考え方 <span class="en">APPROACH</span></h2><div class="approach-grid"><div class="approach-card reveal"><div class="ic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><h5>体調の聞き取り</h5><p>症状だけでなく体質や生活リズムまで整理します。</p></div><div class="approach-card reveal"><div class="ic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><h5>両面から確認</h5><p>西洋医学と東洋医学の考え方をあわせて状態を見ます。</p></div><div class="approach-card reveal"><div class="ic"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><h5>無理のない継続</h5><p>変化を急がず、体に合わせたペースで整えます。</p></div></div><h2 class="section-h reveal">来院前によく確認されること <span class="en">FAQ</span></h2><div class="faq-mini-list"><div><div class="l"><span class="q">Q</span><span>どんな相談に向いていますか?</span></div><span class="chev">›</span></div><div><div class="l"><span class="q">Q</span><span>住所はどちらですか?</span></div><span class="chev">›</span></div><div><div class="l"><span class="q">Q</span><span>最寄り駅はありますか?</span></div><span class="chev">›</span></div></div><div class="consult-cta reveal"><div><h3>山田鍼灸院に相談しやすい方</h3><p>鍼灸で体調を整えたい / 慢性的な不調を根本から見直したい / 体質面も含めて相談したい / 東洋医学的な視点も取り入れたい</p></div><div class="btns"><a href="about.html" class="btn btn-outline">院の特徴</a><a href="access.html" class="btn btn-accent">アクセス</a></div></div></div>
+  </div>
+</main>
+<div id="site-footer"></div><script src="assets/site.js"></script><script>IchiharaSite.init('symptoms');</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ご相談イメージ | 山田鍼灸院</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.voice-intro { font-size: 13px; color: var(--color-text-sub); margin-bottom: 20px; line-height: 1.9; }
+.voice-count { font-size: 12px; color: var(--color-text-sub); margin-bottom: 12px; }
+.voice-count strong { color: var(--color-primary-dark); font-size: 14px; }
+
+.voice-list-page { display: grid; gap: 16px; }
+.voice-page-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 110px 1fr 24px;
+  gap: 18px;
+  align-items: center;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+.voice-page-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateX(3px);
+}
+.voice-page-card .photo {
+  aspect-ratio: 1;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.voice-page-card .photo .img-ph { width: 100%; height: 100%; border-radius: 0; font-size: 10px; }
+.voice-tag {
+  display: inline-block;
+  background: var(--color-primary-bg);
+  color: var(--color-primary-dark);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.voice-page-card h4 {
+  font-family: var(--font-jp-serif);
+  font-size: 16px;
+  margin: 0 0 6px;
+  color: var(--color-primary-dark);
+}
+.voice-page-card p { font-size: 12px; color: var(--color-text-sub); margin: 0; line-height: 1.7; }
+.voice-page-card .meta { font-size: 11px; color: var(--color-text-light); margin-top: 6px; }
+.voice-page-card .arrow { color: var(--color-text-light); font-size: 22px; }
+
+/* sidebar filter */
+.filter-list { background: #fff; border-radius: var(--radius-md); border: 1px solid var(--color-border-light); overflow: hidden; margin-bottom: 24px; }
+.filter-list h5 {
+  background: var(--color-primary-bg);
+  color: var(--color-primary-dark);
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-family: var(--font-jp-serif);
+}
+.filter-list ul { list-style: none; padding: 0; margin: 0; }
+.filter-list li + li { border-top: 1px solid var(--color-border-light); }
+.filter-list a { display: flex; justify-content: space-between; padding: 12px 16px; font-size: 13px; transition: background 0.15s ease; }
+.filter-list a:hover { background: var(--color-bg-cream); color: var(--color-primary); }
+.filter-list a::after { content: "›"; color: var(--color-text-light); }
+
+/* pagination */
+.pagination { display: flex; justify-content: center; gap: 6px; margin-top: 32px; flex-wrap: wrap;}
+.pagination a {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm);
+  background: #fff; border: 1px solid var(--color-border-light);
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+.pagination a:hover { background: var(--color-primary-bg); }
+.pagination a.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+
+@media (max-width: 720px) {
+  .voice-page-card { grid-template-columns: 80px 1fr; gap: 12px; padding: 14px; }
+  .voice-page-card .arrow { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<div class="container">
+  <nav class="breadcrumb"><ol><li><a href="index.html">ホーム</a></li><li>ご相談イメージ</li></ol></nav>
+  <div class="page-hero"><div class="page-hero-icon reveal"><div class="icon-circle"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><div class="ja">ご相談イメージ</div></div><div class="page-hero-title reveal"><h1>ご相談イメージ</h1><p class="lead">実際の口コミを転載するのではなく、山田鍼灸院の特徴から想定しやすい来院のきっかけを整理しています。</p></div></div>
+</div>
+<main class="container">
+  <div class="layout-2col">
+    <aside class="sidebar">
+      <div class="sidebar-nav"><ul><li><a href="voice.html" class="active">ご相談イメージ</a></li><li><a href="about.html" class="">当院の特徴</a></li><li><a href="access.html" class="">アクセス</a></li></ul></div>
+      <div class="sidebar-cta"><h4>来院前の確認</h4><p>関連表記や掲載住所が複数確認されたため、最新の案内は来院前に確認するのがおすすめです。</p><a href="access.html" class="btn btn-accent btn-sm">院情報を見る</a><a href="#" class="btn btn-outline btn-sm">電話番号確認中</a></div>
+    </aside>
+    <div class="main-content"><p class="voice-intro">山田鍼灸院を検討するときにイメージしやすい相談内容を、通いやすさや施術方針に沿ってまとめました。</p><div class="voice-count">全 <strong>4</strong> 件の相談イメージ</div><div class="voice-list-page"><div class="voice-page-card reveal"><div class="photo"><img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&q=80" alt="40代・会社員" style="width:100%;height:100%;object-fit:cover;"></div><div><span class="voice-tag">鍼灸</span><h4>鍼灸を中心に体調を整えたい方へ</h4><p>整骨よりも鍼灸寄りのケアを求める方にフィットしやすい相談イメージです。</p><div class="meta">40代・会社員</div></div><div class="arrow">›</div></div><div class="voice-page-card reveal"><div class="photo"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&q=80" alt="50代・主婦" style="width:100%;height:100%;object-fit:cover;"></div><div><span class="voice-tag">体質改善</span><h4>慢性的な不調を体質面から見直したい</h4><p>不調の出やすさや生活習慣まで含めて整えたい方に向いています。</p><div class="meta">50代・主婦</div></div><div class="arrow">›</div></div><div class="voice-page-card reveal"><div class="photo"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=80" alt="30代・自営業" style="width:100%;height:100%;object-fit:cover;"></div><div><span class="voice-tag">巡りの悩み</span><h4>冷えや疲労感が気になるときに</h4><p>東洋医学的な視点も取り入れながら、日々の体調変化を相談したい方に合います。</p><div class="meta">30代・自営業</div></div><div class="arrow">›</div></div><div class="voice-page-card reveal"><div class="photo"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80" alt="20代・販売職" style="width:100%;height:100%;object-fit:cover;"></div><div><span class="voice-tag">継続ケア</span><h4>急がずじっくり整えていきたい方へ</h4><p>その場しのぎではなく、少しずつ調子を上げたい方に向いたケースです。</p><div class="meta">20代・販売職</div></div><div class="arrow">›</div></div></div></div>
+  </div>
+</main>
+<div id="site-footer"></div><script src="assets/site.js"></script><script>IchiharaSite.init('about');</script>
+</body>
+</html>

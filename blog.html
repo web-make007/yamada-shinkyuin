@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>スタッフブログ | 山田鍼灸院</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/common.css">
+<style>
+.blog-list { display: grid; gap: 18px; }
+.blog-card {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  padding: 18px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 20px;
+  align-items: center;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+.blog-card:hover {
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.blog-thumb { aspect-ratio: 4/3; border-radius: var(--radius-sm); overflow: hidden; }
+.blog-thumb .img-ph { width: 100%; height: 100%; border-radius: 0; font-size: 10px;}
+.blog-card h4 {
+  font-family: var(--font-jp-serif);
+  font-size: 17px;
+  margin: 0 0 8px;
+  color: var(--color-primary-dark);
+  line-height: 1.5;
+}
+.blog-card p { font-size: 12px; color: var(--color-text-sub); line-height: 1.7; margin: 0 0 10px; }
+.blog-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--color-text-light);}
+.blog-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.blog-tag {
+  background: var(--color-primary-bg);
+  color: var(--color-primary-dark);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 10px;
+  font-weight: 500;
+}
+.blog-date { font-family: var(--font-mono);}
+
+/* sidebar */
+.search-box {
+  background: #fff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-light);
+  padding: 14px;
+  display: flex; gap: 8px;
+  margin-bottom: 18px;
+}
+.search-box input {
+  flex: 1; border: none; background: transparent;
+  font-family: var(--font-jp); font-size: 13px;
+  outline: none;
+}
+.search-box button {
+  background: var(--color-primary);
+  border: none; color: #fff;
+  width: 32px; height: 32px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.popular-list { background: #fff; border-radius: var(--radius-md); border: 1px solid var(--color-border-light); padding: 14px; margin-bottom: 18px;}
+.popular-list h5 {
+  font-size: 13px; font-family: var(--font-jp-serif);
+  color: var(--color-primary-dark); margin: 0 0 12px;
+  display: flex; align-items: center; gap: 6px;
+}
+.popular-item {
+  display: grid; grid-template-columns: 36px 1fr; gap: 10px;
+  font-size: 11px; padding: 8px 0;
+  border-bottom: 1px dashed var(--color-border-light);
+  align-items: center;
+}
+.popular-item:last-child { border-bottom: none; }
+.popular-item .num {
+  width: 24px; height: 24px;
+  background: var(--color-primary);
+  color: #fff; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono); font-weight: 700;
+}
+.popular-item strong { display: block; color: var(--color-primary-dark); margin-bottom: 2px; line-height: 1.4;}
+.popular-item .date { color: var(--color-text-light); font-family: var(--font-mono); font-size: 10px; }
+
+.cat-list { background: #fff; border-radius: var(--radius-md); border: 1px solid var(--color-border-light); overflow: hidden; }
+.cat-list h5 {
+  margin: 0; padding: 12px 14px;
+  background: var(--color-primary-bg);
+  color: var(--color-primary-dark);
+  font-size: 13px; font-family: var(--font-jp-serif);
+}
+.cat-list ul { list-style: none; padding: 0; margin: 0;}
+.cat-list li + li { border-top: 1px solid var(--color-border-light); }
+.cat-list a { display: flex; justify-content: space-between; padding: 10px 14px; font-size: 12.5px; transition: background 0.15s ease; }
+.cat-list a:hover { background: var(--color-bg-cream); color: var(--color-primary); }
+.cat-list a small { color: var(--color-text-light); font-family: var(--font-mono); }
+
+.pagination { display: flex; justify-content: center; gap: 6px; margin-top: 28px;}
+.pagination a {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm);
+  background: #fff; border: 1px solid var(--color-border-light);
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+.pagination a:hover { background: var(--color-primary-bg); }
+.pagination a.active { background: var(--color-primary); color: #fff; border-color: var(--color-primary); }
+
+@media (max-width: 720px) {
+  .blog-card { grid-template-columns: 1fr; }
+  .blog-thumb { aspect-ratio: 16/9; }
+}
+</style>
+</head>
+<body>
+<div id="site-header"></div>
+<div class="container">
+  <nav class="breadcrumb"><ol><li><a href="index.html">ホーム</a></li><li>スタッフブログ</li></ol></nav>
+  <div class="page-hero"><div class="page-hero-icon reveal"><div class="icon-circle"><svg viewBox="0 0 16 16" width="18" height="18"><path d="M2 14c0-6 4-10 12-12-2 8-6 12-12 12z" fill="#7ba556"/></svg></div><div class="ja">スタッフ<br>ブログ</div></div><div class="page-hero-title reveal"><h1>スタッフブログ</h1><p class="lead">山田鍼灸院の特徴に合わせて、日常ケアや通院の考え方をまとめた読みものです。</p></div></div>
+</div>
+<main class="container"><div class="layout-2col"><aside class="sidebar"><div class="search-box"><input type="text" placeholder="キーワードを検索"><button aria-label="検索">🔍</button></div><div class="popular-list"><h5>人気テーマ</h5><div class="popular-item"><div class="num">1</div><div><strong>西洋医学と東洋医学をどう使い分けて考えるか</strong><div class="date">2026.06</div></div></div><div class="popular-item"><div class="num">2</div><div><strong>慢性的な疲れを、体質面から見直すという考え方</strong><div class="date">2026.06</div></div></div><div class="popular-item"><div class="num">3</div><div><strong>鍼灸が向いている不調のイメージ</strong><div class="date">2026.06</div></div></div><div class="popular-item"><div class="num">4</div><div><strong>冷えや巡りの悩みを整える生活のヒント</strong><div class="date">2026.06</div></div></div></div><div class="cat-list"><h5>カテゴリー</h5><ul><li><a href="#">西洋医学 <small>(1)</small></a></li><li><a href="#">東洋医学 <small>(1)</small></a></li><li><a href="#">慢性疲労 <small>(1)</small></a></li><li><a href="#">体質改善 <small>(1)</small></a></li><li><a href="#">鍼灸 <small>(1)</small></a></li><li><a href="#">症状相談 <small>(1)</small></a></li><li><a href="#">巡り <small>(1)</small></a></li><li><a href="#">セルフケア <small>(1)</small></a></li></ul></div></aside><div class="main-content"><div class="blog-list"><article class="blog-card reveal"><div class="blog-thumb"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80" alt="西洋医学と東洋医学をどう使い分けて考えるか" style="width:100%;height:100%;object-fit:cover;"></div><div><h4>西洋医学と東洋医学をどう使い分けて考えるか</h4><p>両方の視点を持つことで見えてくる不調の整理法を紹介します。</p><div class="blog-meta"><div class="blog-tags"><span class="blog-tag">西洋医学</span><span class="blog-tag">東洋医学</span></div><span class="blog-date">2026.06</span></div></div></article><article class="blog-card reveal"><div class="blog-thumb"><img src="https://images.unsplash.com/photo-1517423440428-a5a00ad493e8?w=400&q=80" alt="慢性的な疲れを、体質面から見直すという考え方" style="width:100%;height:100%;object-fit:cover;"></div><div><h4>慢性的な疲れを、体質面から見直すという考え方</h4><p>疲れやすさを繰り返すときに意識したい視点をまとめました。</p><div class="blog-meta"><div class="blog-tags"><span class="blog-tag">慢性疲労</span><span class="blog-tag">体質改善</span></div><span class="blog-date">2026.06</span></div></div></article><article class="blog-card reveal"><div class="blog-thumb"><img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?w=400&q=80" alt="鍼灸が向いている不調のイメージ" style="width:100%;height:100%;object-fit:cover;"></div><div><h4>鍼灸が向いている不調のイメージ</h4><p>どんな悩みで鍼灸を選ぶと相談しやすいかを解説します。</p><div class="blog-meta"><div class="blog-tags"><span class="blog-tag">鍼灸</span><span class="blog-tag">症状相談</span></div><span class="blog-date">2026.06</span></div></div></article><article class="blog-card reveal"><div class="blog-thumb"><img src="https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?w=400&q=80" alt="冷えや巡りの悩みを整える生活のヒント" style="width:100%;height:100%;object-fit:cover;"></div><div><h4>冷えや巡りの悩みを整える生活のヒント</h4><p>日常で取り入れやすい整え方をやさしく紹介します。</p><div class="blog-meta"><div class="blog-tags"><span class="blog-tag">巡り</span><span class="blog-tag">セルフケア</span></div><span class="blog-date">2026.06</span></div></div></article></div></div></div></main>
+<div id="site-footer"></div><script src="assets/site.js"></script><script>IchiharaSite.init('blog');</script>
+</body>
+</html>
